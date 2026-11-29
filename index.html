@@ -44,12 +44,22 @@
             line-height: 1.5;
         }
 
-        /* --- メインコンテンツ（3カラムレイアウト） --- */
+        /* --- メインコンテンツ --- */
         main {
             max-width: 1200px;
             margin: 0 auto;
             padding: 1.5rem 1rem 3rem 1rem;
             width: 100%;
+        }
+
+        .card-group {
+            margin-bottom: 2.5rem;
+        }
+
+        .group-title {
+            color: #0f172a;
+            font-size: 1.5rem;
+            margin-bottom: 1.25rem;
         }
 
         .card-container {
@@ -142,48 +152,72 @@
 <body>
 
     <header>
-        <h1>DNS Toolkit</h1>
-	<p>DNSの確認とトラブルシューティングのための自分用シンプルツール集</p>
+        <h1>DNS関連ツール・コンテンツ</h1>
+        <p>DNSの動作確認や仕組みの理解に役立つツールとコンテンツをまとめています。</p>
     </header>
 
     <main>
-        <div class="card-container">
-            
-            <!-- アプリ 1 -->
-            <a href="/dns-query-tool/" class="card" target="_blank" rel="noopener noreferrer">
-                <div>
-                    <div class="card-icon">🔍</div>
-                    <h2 class="card-title">DNSクエリー送信ツール</h2>
-		    <p class="card-description">digコマンドや drillコマンドのように DNSクエリーを送信し、受信した内容を表示します。<br>フルサービスリゾルバーの動作を体験することができるという特徴があります。</p>
-                </div>
-                <div class="card-button">Launch App →</div>
-            </a>
+        <section class="card-group" aria-labelledby="dns-tools-heading">
+            <h2 class="group-title" id="dns-tools-heading">DNSの動作確認</h2>
+            <div class="card-container">
+                <a href="/dns-query-tool/" class="card" target="_blank" rel="noopener noreferrer">
+                    <div>
+                        <div class="card-icon">🔍</div>
+                        <h3 class="card-title">DNSクエリー送信ツール</h3>
+                        <p class="card-description">digコマンドや drillコマンドのように DNSクエリーを送信し、受信した内容を表示します。<br>フルサービスリゾルバーの動作を体験することができるという特徴があります。</p>
+                    </div>
+                    <div class="card-button">Launch App →</div>
+                </a>
+                <a href="/dns-delegation-check/" class="card" target="_blank" rel="noopener noreferrer">
+                    <div>
+                        <div class="card-icon">🌿</div>
+                        <h3 class="card-title">DNS委任チェッカー</h3>
+                        <p class="card-description">入力されたドメイン名について、ゾーン頂点を探索して委任状態を表示します。<br>親と子のNSレコードが一致しているかどうか、Glueレコードが正しいかを検証します。</p>
+                    </div>
+                    <div class="card-button">Launch App →</div>
+                </a>
+            </div>
+        </section>
 
-            <!-- アプリ 2 -->
-            <a href="/dns-delegation-check/" class="card" target="_blank" rel="noopener noreferrer">
-                <div>
-                    <div class="card-icon">🌿</div>
-                    <h2 class="card-title">DNS委任チェッカー</h2>
-		    <p class="card-description">入力されたドメイン名について、ゾーン頂点を探索して委任状態を表示します。<br>親と子のNSレコードが一致しているかどうか、Glueレコードが正しいかを検証します。</p>
-                </div>
-                <div class="card-button">Launch App →</div>
-            </a>
+        <section class="card-group" aria-labelledby="dnssec-heading">
+            <h2 class="group-title" id="dnssec-heading">DNSSEC関連</h2>
+            <div class="card-container">
+                <a href="/dnssec-validator/" class="card" target="_blank" rel="noopener noreferrer">
+                    <div>
+                        <div class="card-icon">🔒</div>
+                        <h3 class="card-title">DNSSEC委任状態検証ツール</h3>
+                        <p class="card-description">入力されたドメイン名について、DSレコードとDNSKEYレコードとを検証します。<br>DSレコードを取得する際は、上位ゾーン (親) の権威サーバーを自動的に探し出します。</p>
+                    </div>
+                    <div class="card-button">Launch App →</div>
+                </a>
+                <a href="https://www.dnssec-check.jp/" class="card" target="_blank" rel="noopener noreferrer">
+                    <div>
+                        <div class="card-icon">🛡️</div>
+                        <h3 class="card-title">DNSSEC信頼の連鎖確認ページ</h3>
+                        <p class="card-description">DNSSECバリデーション機能の動作確認に利用できるドメイン名の一覧です。</p>
+                    </div>
+                    <div class="card-button">サイトを開く →</div>
+                </a>
+            </div>
+        </section>
 
-            <!-- アプリ 3 -->
-            <a href="/dnssec-validator/" class="card" target="_blank" rel="noopener noreferrer">
-                <div>
-                    <div class="card-icon">🔒</div>
-                    <h2 class="card-title">DNSSEC委任状態検証ツール</h2>
-		    <p class="card-description">入力されたドメイン名について、DSレコードとDNSKEYレコードとを検証します。<br>DSレコードを取得する際は、上位ゾーン (親) の権威サーバーを自動的に探し出します。
-                </div>
-                <div class="card-button">Launch App →</div>
-            </a>
-
-        </div>
+        <section class="card-group" aria-labelledby="dns-learning-heading">
+            <h2 class="group-title" id="dns-learning-heading">DNSの仕組みを知る</h2>
+            <div class="card-container">
+                <a href="https://www.on-link.jp/do-not-say-dns-propagation/" class="card" target="_blank" rel="noopener noreferrer">
+                    <div>
+                        <div class="card-icon">🌐</div>
+                        <h3 class="card-title">「DNS浸透」を「見て」みよう</h3>
+                        <p class="card-description">DNSの変更がインターネット上に伝播するのではないことを、体験を通して学べるWebアプリです。</p>
+                    </div>
+                    <div class="card-button">サイトを開く →</div>
+                </a>
+            </div>
+        </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 <a href="https://x.com/goto_ipv6">Y.Goto</a>. これらのツールは検証・評価目的で提供されています。</p>
+        <p>&copy; 2026 <a href="https://x.com/goto_ipv6">Y.Goto</a>. DNSに関するツールとコンテンツを検証・評価および学習目的で提供しています。</p>
     </footer>
 
 </body>
