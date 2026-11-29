@@ -5,7 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DNS Tools Portal</title>
     <style>
-        /* --- 基本設定（ライトテーマ） --- */
+        :root {
+            color-scheme: light;
+            --page-bg: #f2f7ff;
+            --surface: #ffffff;
+            --heading: #0f172a;
+            --text: #1e293b;
+            --muted: #475569;
+            --border: #dbe5f1;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -13,8 +24,8 @@
         }
 
         body {
-            background-color: #f4f6f9; /* 清潔感のある淡いグレー・白 */
-            color: #1e293b; /* メインの文字色（濃いグレー） */
+            background-color: var(--page-bg);
+            color: var(--text);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             min-height: 100vh;
             display: flex;
@@ -22,129 +33,202 @@
             justify-content: space-between;
         }
 
-        /* --- ヘッダー --- */
         header {
-            padding: 3rem 1rem 2rem 1rem;
+            padding: 3.5rem 1rem 2rem;
             text-align: center;
         }
 
         header h1 {
-            font-size: 2.5rem;
+            color: var(--heading);
+            font-size: clamp(2rem, 5vw, 2.5rem);
             font-weight: 800;
             letter-spacing: -0.05em;
             margin-bottom: 0.75rem;
-            color: #0f172a; /* 深い黒に近い紺 */
         }
 
         header p {
-            color: #64748b; /* サブテキスト（落ち着いたグレー） */
+            color: #52647d;
             font-size: 1.05rem;
             max-width: 600px;
             margin: 0 auto;
             line-height: 1.5;
         }
 
-        /* --- メインコンテンツ --- */
         main {
-            max-width: 1200px;
+            max-width: 1280px;
             margin: 0 auto;
-            padding: 1.5rem 1rem 3rem 1rem;
+            padding: 1.5rem clamp(1rem, 3vw, 2rem) 3rem;
             width: 100%;
         }
 
         .card-group {
-            margin-bottom: 2.5rem;
+            margin-bottom: 3rem;
         }
 
         .group-title {
-            color: #0f172a;
-            font-size: 1.5rem;
-            margin-bottom: 1.25rem;
+            color: var(--heading);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .group-title::before {
+            content: "";
+            width: 5px;
+            height: 1.4em;
+            flex: 0 0 5px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #38bdf8, var(--accent));
         }
 
         .card-container {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr); /* PCで綺麗に3等分 */
-            gap: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: stretch;
+            gap: 1.25rem;
         }
 
-        /* --- アプリカードのデザイン --- */
         .card {
-            background-color: #ffffff; /* カードは純白 */
-            border: 1px solid #e2e8f0; /* 薄い境界線 */
-            border-radius: 12px;
-            padding: 2.25rem;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: all 0.25s ease-in-out; /* アニメーションのスムーズさ */
-            text-decoration: none; /* リンクの下線を消す */
+            flex: 1 1 300px;
+            max-width: 380px;
+            min-height: 280px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            text-decoration: none;
             color: inherit;
-            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05); /* 軽い影 */
+            box-shadow: 0 4px 12px rgba(30, 64, 120, 0.06);
         }
 
-        /* ホバー時の洗練されたシャドウ＆ブルー枠線エフェクト */
-        .card:hover {
-            transform: translateY(-4px); /* 上に少し浮き上がる */
-            border-color: #2563eb; /* 枠線が鮮やかな青に */
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(37, 99, 235, 0.03);
+        .card:hover,
+        .card:focus-visible {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+            box-shadow: 0 14px 28px rgba(37, 99, 235, 0.14);
+            outline: none;
+        }
+
+        .card:focus-visible {
+            outline: 3px solid #93c5fd;
+            outline-offset: 3px;
+        }
+
+        .card-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
         }
 
         .card-icon {
-            font-size: 2.25rem;
-            margin-bottom: 1.25rem;
-            display: inline-block;
+            font-size: 1.75rem;
+            line-height: 1;
+        }
+
+        .card-category {
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            min-height: 1.65rem;
+            padding: 0.2rem 0.7rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .card-category--dns {
+            background: #e0f2fe;
+            color: #075985;
+        }
+
+        .card-category--dnssec {
+            background: #ede9fe;
+            color: #5b21b6;
+        }
+
+        .card-category--learning {
+            background: #ffedd5;
+            color: #9a3412;
         }
 
         .card-title {
-            color: #0f172a;
-            font-size: 1.35rem;
+            color: var(--heading);
+            font-size: 1.25rem;
             font-weight: 700;
-            margin-bottom: 0.75rem;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; /* テック感のある等幅フォント */
+            line-height: 1.45;
+            margin-bottom: 0.65rem;
         }
 
         .card-description {
-            color: #475569;
-            font-size: 0.95rem;
+            color: var(--muted);
+            font-size: 0.925rem;
             line-height: 1.6;
-            margin-bottom: 2rem;
-            flex-grow: 1; /* テキスト量が変わってもボタンの位置を揃える */
+            margin-bottom: 1.5rem;
         }
 
-        /* --- アプリを開くボタン --- */
         .card-button {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background-color: #f1f5f9; /* 控えめなボタン背景 */
-            color: #334155;
-            padding: 0.8rem 1rem;
+            align-self: flex-start;
+            background-color: var(--accent);
+            color: #ffffff;
+            padding: 0.7rem 1rem;
             border-radius: 8px;
             font-weight: 600;
             font-size: 0.9rem;
-            transition: all 0.2s ease;
+            transition: background-color 0.2s ease, transform 0.2s ease;
         }
 
-        /* カードホバー時にボタンを鮮やかな青に変更 */
         .card:hover .card-button {
-            background-color: #2563eb;
-            color: #ffffff;
+            background-color: var(--accent-hover);
+            transform: translateX(2px);
         }
 
-        /* --- フッター --- */
         footer {
-            padding: 2.5rem 1rem;
+            padding: 2rem 1rem;
             text-align: center;
-            border-top: 1px solid #e2e8f0;
-            color: #94a3b8;
+            border-top: 1px solid var(--border);
+            color: #64748b;
             font-size: 0.85rem;
         }
 
-        /* スマホで見られた時用のレスポンシブ対応 */
-        @media (max-width: 768px) {
+        footer a {
+            color: #475569;
+            text-underline-offset: 0.15em;
+        }
+
+        @media (max-width: 640px) {
+            header {
+                padding-top: 2.75rem;
+            }
+
             .card-container {
-                grid-template-columns: 1fr; /* スマホでは縦一列 */
+                gap: 1rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .card,
+            .card-button {
+                transition: none;
+            }
+
+            .card:hover,
+            .card:focus-visible,
+            .card:hover .card-button {
+                transform: none;
             }
         }
     </style>
@@ -158,59 +242,68 @@
 
     <main>
         <section class="card-group" aria-labelledby="dns-tools-heading">
-            <h2 class="group-title" id="dns-tools-heading">DNSの動作を確認する</h2>
+            <h2 class="group-title" id="dns-tools-heading">調べる・検証する</h2>
             <div class="card-container">
                 <a href="/dns-query-tool/" class="card" target="_blank" rel="noopener noreferrer">
                     <div>
-                        <div class="card-icon">🔍</div>
+                        <div class="card-label">
+                            <span class="card-icon" aria-hidden="true">🔍</span>
+                            <span class="card-category card-category--dns">DNS</span>
+                        </div>
                         <h3 class="card-title">DNSクエリー送信ツール</h3>
                         <p class="card-description">digコマンドや drillコマンドのように DNSクエリーを送信し、受信した内容を表示します。<br>フルサービスリゾルバーの動作を体験することができるという特徴があります。</p>
                     </div>
-                    <div class="card-button">Launch App →</div>
+                    <div class="card-button">開く →</div>
                 </a>
                 <a href="/dns-delegation-check/" class="card" target="_blank" rel="noopener noreferrer">
                     <div>
-                        <div class="card-icon">🌿</div>
+                        <div class="card-label">
+                            <span class="card-icon" aria-hidden="true">🌿</span>
+                            <span class="card-category card-category--dns">DNS</span>
+                        </div>
                         <h3 class="card-title">DNS委任チェッカー</h3>
                         <p class="card-description">入力されたドメイン名について、ゾーン頂点を探索して委任状態を表示します。<br>親と子のNSレコードが一致しているかどうか、Glueレコードが正しいかを検証します。</p>
                     </div>
-                    <div class="card-button">Launch App →</div>
+                    <div class="card-button">開く →</div>
                 </a>
-            </div>
-        </section>
-
-        <section class="card-group" aria-labelledby="dnssec-heading">
-            <h2 class="group-title" id="dnssec-heading">DNSSECの動作を確認する</h2>
-            <div class="card-container">
                 <a href="/dnssec-validator/" class="card" target="_blank" rel="noopener noreferrer">
                     <div>
-                        <div class="card-icon">🔒</div>
+                        <div class="card-label">
+                            <span class="card-icon" aria-hidden="true">🔒</span>
+                            <span class="card-category card-category--dnssec">DNSSEC</span>
+                        </div>
                         <h3 class="card-title">DNSSEC委任状態検証ツール</h3>
                         <p class="card-description">入力されたドメイン名について、DSレコードとDNSKEYレコードとを検証します。<br>DSレコードを取得する際は、上位ゾーン (親) の権威サーバーを自動的に探し出します。</p>
                     </div>
-                    <div class="card-button">Launch App →</div>
+                    <div class="card-button">開く →</div>
                 </a>
                 <a href="https://www.dnssec-check.jp/" class="card" target="_blank" rel="noopener noreferrer">
                     <div>
-                        <div class="card-icon">🛡️</div>
+                        <div class="card-label">
+                            <span class="card-icon" aria-hidden="true">🛡️</span>
+                            <span class="card-category card-category--dnssec">DNSSEC</span>
+                        </div>
                         <h3 class="card-title">DNSSEC信頼の連鎖確認ページ</h3>
                         <p class="card-description">DNSSECバリデーション機能の動作確認に利用できるドメイン名の一覧です。</p>
                     </div>
-                    <div class="card-button">サイトを開く →</div>
+                    <div class="card-button">開く →</div>
                 </a>
             </div>
         </section>
 
         <section class="card-group" aria-labelledby="dns-learning-heading">
-            <h2 class="group-title" id="dns-learning-heading">DNSの仕組みを知る</h2>
+            <h2 class="group-title" id="dns-learning-heading">学ぶ・理解する</h2>
             <div class="card-container">
                 <a href="https://www.on-link.jp/do-not-say-dns-propagation/" class="card" target="_blank" rel="noopener noreferrer">
                     <div>
-                        <div class="card-icon">🌐</div>
+                        <div class="card-label">
+                            <span class="card-icon" aria-hidden="true">🌐</span>
+                            <span class="card-category card-category--learning">学習コンテンツ</span>
+                        </div>
                         <h3 class="card-title">「DNS浸透」を「見て」みよう</h3>
                         <p class="card-description">DNSの変更がインターネット上に伝播するのではないことを、体験を通して学べるWebアプリです。</p>
                     </div>
-                    <div class="card-button">サイトを開く →</div>
+                    <div class="card-button">開く →</div>
                 </a>
             </div>
         </section>
